@@ -1,5 +1,5 @@
-@import "./theme.css";
-@import "./utilities.css";
+@import './theme.css';
+@import './utilities.css';
 
 .react-aria-Table {
   border: 0.5px solid var(--border-color);
@@ -14,7 +14,7 @@
   forced-color-adjust: none;
   font: var(--font-size) system-ui;
 
-  &div {
+  div& {
     padding: 0;
   }
 
@@ -24,7 +24,7 @@
 
   &[data-drop-target] {
     outline: 2px solid var(--highlight-background);
-    background: var(--highlight-overlay)
+    background: var(--highlight-overlay);
   }
 
   &:has(.react-aria-TableBody[data-empty]) {
@@ -56,7 +56,7 @@
   transition-duration: 200ms;
   -webkit-tap-highlight-color: transparent;
 
-  &tr:last-child {
+  tr:last-child& {
     border-radius: 0 0 var(--radius) var(--radius);
   }
 
@@ -143,7 +143,7 @@
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 
-  &div {
+  div& {
     display: flex;
     align-items: center;
     height: 100%;
@@ -238,15 +238,15 @@
   box-sizing: content-box;
   background-clip: content-box;
 
-  &[data-resizable-direction=both] {
+  &[data-resizable-direction='both'] {
     cursor: ew-resize;
   }
 
-  &[data-resizable-direction=left] {
+  &[data-resizable-direction='left'] {
     cursor: e-resize;
   }
 
-  &[data-resizable-direction=right] {
+  &[data-resizable-direction='right'] {
     cursor: w-resize;
   }
 
@@ -276,14 +276,47 @@
   @media (forced-colors: active) {
     --border-color: ButtonBorder;
   }
+
+  &[data-tree-column] {
+    --chevron-placeholder: var(--spacing-5);
+    padding-inline-start: calc(
+      var(--spacing-2) + (var(--table-row-level) - 1) * var(--spacing-4) +
+        var(--chevron-placeholder)
+    );
+
+    &[data-has-child-items] {
+      --chevron-placeholder: 0px;
+    }
+  }
+
+  .react-aria-Button[slot='chevron'] {
+    all: unset;
+    vertical-align: middle;
+    margin-inline-end: var(--spacing-1);
+
+    svg {
+      rotate: 0deg;
+      transition: rotate 200ms;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3px;
+      width: var(--spacing-4);
+      height: var(--spacing-4);
+    }
+  }
+
+  &[data-expanded] .react-aria-Button[slot='chevron'] svg {
+    rotate: 90deg;
+  }
 }
 
 .react-aria-DropIndicator[data-drop-target] {
   outline: 1px solid var(--highlight-background);
   transform: translateZ(0);
+  translate: calc(68px + (var(--table-row-level) - 1) * var(--spacing-4)) 0;
 }
 
-:where(.react-aria-Row) .react-aria-Checkbox {
+.react-aria-Row .react-aria-CheckboxButton {
   --checkmark-color: var(--highlight-background);
   &[data-selected] .indicator {
     --indicator-color: var(--highlight-foreground);
@@ -331,4 +364,9 @@
 .react-aria-TableLoadingIndicator {
   height: 32px;
   position: relative;
+}
+
+.react-aria-TableFooter {
+  font-weight: bold;
+  background: var(--gray-200);
 }
